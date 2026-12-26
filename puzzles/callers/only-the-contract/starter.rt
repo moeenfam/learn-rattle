@@ -1,0 +1,9 @@
+#[total]
+pub fn half(n: u8) -> u8 {
+    n / 2
+}
+
+#[total]
+pub fn mix(left: u8, right: u8) -> u8 {
+    half(left) + half(right)
+}

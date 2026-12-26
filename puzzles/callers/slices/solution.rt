@@ -1,0 +1,7 @@
+/// The newest reading, which is the last one.
+#[total]
+pub fn newest(readings: &[u16]) -> u16
+    requires { 0 < length readings.now }
+{
+    readings[readings.len() - 1]
+}

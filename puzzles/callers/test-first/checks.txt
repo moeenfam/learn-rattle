@@ -1,0 +1,2 @@
+Uses the charge whenever there is enough => (level cost result : ℕ) → cost ≤ level → move_robot.ensures level cost result → result ≡ level - cost
+Changes nothing when there isn't enough => (level cost result : ℕ) → level < cost → move_robot.ensures level cost result → result ≡ level

@@ -1,0 +1,3 @@
+`average` works for a single day => average.requires 90 1
+`average` works when the total is 0 => average.requires 0 30
+`average` works for any number of days above 0 => (total days : ℕ) → total < 4294967296 → days < 4294967296 → 0 < days → average.requires total days

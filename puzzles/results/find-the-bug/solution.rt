@@ -1,0 +1,14 @@
+/// Keeps a volume between two limits.
+#[total]
+pub fn clamp(volume: u8, low: u8, high: u8) -> u8
+    requires { low ≤ high }
+    ensures { low ≤ result × result ≤ high × (low ≤ volume × volume ≤ high → result ≡ volume) }
+{
+    if volume < low {
+        low
+    } else if volume > high {
+        high
+    } else {
+        volume
+    }
+}

@@ -1,0 +1,3 @@
+-- If both facts are known, they are also known the other way round.
+swap : (a b : ℕ) → (a < 10) × (b < 20) → (b < 20) × (a < 10)
+swap a b both = ?

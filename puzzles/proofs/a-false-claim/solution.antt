@@ -1,0 +1,3 @@
+-- One less than a number is smaller than that number.
+shrinks : (n : ℕ) → 0 < n → n - 1 < n
+shrinks n positive = omega

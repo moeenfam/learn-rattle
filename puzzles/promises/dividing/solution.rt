@@ -1,0 +1,11 @@
+#[total]
+pub fn average(total: u32, days: u32) -> u32
+    requires { 0 < days }
+{
+    total / days
+}
+
+#[total]
+pub fn weekly_average(total: u32) -> u32 {
+    average(total, 7)
+}

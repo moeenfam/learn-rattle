@@ -1,0 +1,44 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+# Chrome comes with GitHub's Ubuntu machines, and the project has no packages to install.
+# The proof checker is in the repository, so nothing is built here.
+jobs:
+  course:
+    name: Every puzzle, with the proof checker, and coverage
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24 }
+      - name: Run the tests
+        shell: bash
+        run: npm run test:course | tee course.txt
+      - name: Show coverage
+        if: always()
+        run: |
+          { echo '```'; sed -n '/start of coverage/,/end of coverage/p' course.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+  browser:
+    name: The page, in Chrome
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24 }
+      - run: google-chrome --version
+      - run: npm run test:browser

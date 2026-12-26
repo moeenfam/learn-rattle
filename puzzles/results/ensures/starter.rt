@@ -1,0 +1,6 @@
+#[total]
+pub fn double(n: u8) -> u8
+    requires { n < 128 }
+{
+    n + n
+}

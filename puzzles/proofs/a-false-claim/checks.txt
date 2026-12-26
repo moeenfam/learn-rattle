@@ -1,0 +1,1 @@
+`shrinks` covers every number above zero => (n : ℕ) → 0 < n → n - 1 < n => λ n positive. shrinks n (first_of (omega, grind, grind_qf))

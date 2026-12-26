@@ -1,0 +1,3 @@
+Still allows `add(200, 55)` => add.requires 200 55
+Still allows `add(0, 0)` => add.requires 0 0
+Allows every sum that fits => (a b : ℕ) → a < 256 → b < 256 → a + b < 256 → add.requires a b

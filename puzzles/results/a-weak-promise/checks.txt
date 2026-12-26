@@ -1,0 +1,3 @@
+Promises at least `x` => (x y result : ℕ) → x < 256 → y < 256 → result < 256 → larger.ensures x y result → x ≤ result
+Promises at least `y` => (x y result : ℕ) → x < 256 → y < 256 → result < 256 → larger.ensures x y result → y ≤ result
+Promises one of the two numbers => (x y result : ℕ) → x < 256 → y < 256 → result < 256 → larger.ensures x y result → result ≡ x ⊎ result ≡ y

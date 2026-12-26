@@ -1,0 +1,3 @@
+Allows a price of 50 with a balance of 80 => pay.requires 80 50
+Allows spending everything => pay.requires 30 30
+Allows every price up to the balance => (balance price : ℕ) → balance < 4294967296 → price ≤ balance → pay.requires balance price

@@ -1,0 +1,2 @@
+The promise leaves only one possible result => (n result : ℕ) → n < 128 → double.ensures n result → result ≡ 2 * n
+Still allows every number below 128 => (n : ℕ) → n < 128 → double.requires n

@@ -1,0 +1,3 @@
+-- Adding a number to itself makes it bigger, unless it is zero.
+grows : (n : ℕ) → 0 < n → n < n + n
+grows n positive = omega

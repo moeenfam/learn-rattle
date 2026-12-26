@@ -1,0 +1,8 @@
+[package]
+name = "shim-libc"
+version = "0.2.999"
+edition = "2024"
+[lib]
+name = "libc"
+[dependencies]
+real = { package = "libc", version = "0.2" }

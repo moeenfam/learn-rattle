@@ -1,0 +1,19 @@
+#[total]
+pub fn use_charge(level: u8, cost: u8) -> u8
+    requires { cost ≤ level }
+    ensures { result ≡ level - cost }
+{
+    level - cost
+}
+
+/// Moves the robot. Without enough charge, it stays where it is.
+#[total]
+pub fn move_robot(level: u8, cost: u8) -> u8
+    ensures { (cost ≤ level → result ≡ level - cost) × (level < cost → result ≡ level) }
+{
+    if cost <= level {
+        use_charge(level, cost)
+    } else {
+        level
+    }
+}

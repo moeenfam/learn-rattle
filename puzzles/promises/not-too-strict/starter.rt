@@ -1,0 +1,6 @@
+#[total]
+pub fn pay(balance: u32, price: u32) -> u32
+    requires { price < 10 × 100 < balance }
+{
+    balance - price
+}

@@ -1,0 +1,2 @@
+Works for every slice that isn't empty => (readings : Shared (List ℕ)) → length readings.now ≤ 4294967296 → 0 < length readings.now → newest.requires readings
+Gives the last reading => newest returns readings[length readings.now - 1]

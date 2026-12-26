@@ -1,0 +1,1 @@
+`grows` proves the claim as it was given => (n : ℕ) → 0 < n → n < n + n => grows

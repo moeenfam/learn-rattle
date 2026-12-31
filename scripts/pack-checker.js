@@ -9,7 +9,7 @@ import { ENV } from '../src/proofs.js';
 import { runAntt } from '../src/wasi.js';
 
 const [wasm, lib] = process.argv.slice(2);
-const out = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'checker');
+const out = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'public/checker');
 const all = ['src', 'native/src'].flatMap((dir) => readdirSync(path.join(lib, dir), { recursive: true }).filter((f) => f.endsWith('.antt')).map((f) => `${dir}/${f}`));
 
 const code = readFileSync(wasm);

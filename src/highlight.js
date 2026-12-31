@@ -1,5 +1,5 @@
 // Syntax highlighting for Rattle, Rust and AnTT.
-export const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+import { esc } from 'active-course-maker';
 
 const RUST = new Set(('as break const continue crate else enum fn for if impl in let loop match mod move mut pub ref return '
   + 'self Self static struct trait type unsafe use where while true false requires ensures').split(' '));

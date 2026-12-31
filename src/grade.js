@@ -35,7 +35,7 @@ export const requirements = ({ require, language, starter }, code) => {
     const plain = language === 'antt' ? code.replace(/--[^\n]*/g, '') : withoutComments(code);
     return rule.startsWith('!') ? !new RegExp(rule.slice(1)).test(plain) : new RegExp(rule).test(plain);
   };
-  return require.map(({ pattern, label }) => ({ ok: holds(pattern), label, rule: true }));
+  return require.map(({ pattern, message }) => ({ ok: holds(pattern), label: message, rule: true }));
 };
 
 /** The file that AnTT gets. Throws a CodeError if the page can't read the code. */
@@ -107,3 +107,12 @@ export function results(answer, prepared) {
   const all = [...seen.values(), ...(prepared.missing ?? [])];
   return { passed: clean && all.length > 0 && all.every((l) => l.ok), lines: all };
 }
+
+const wrong = (example) => `It goes wrong with ${Object.entries(example).map(([name, value]) => `\`${name} = ${value}\``).join(' ')}`;
+/** The lines of a result, as the page shows them: what needs attention comes first. */
+export const shown = ({ passed, lines }) => ({
+  passed,
+  checks: [...lines].sort((a, b) => a.ok - b.ok).map(({ ok, label, line, detail, example, note, rule }) => ({
+    ok, label, line, detail, note: example ? wrong(example) : note, flag: ok ? (rule ? 'Yes' : 'Proved') : null,
+  })),
+});

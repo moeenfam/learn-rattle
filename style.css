@@ -1,0 +1,17 @@
+/* What only this course has: the Alpha label, the symbol buttons, and numbers that break a claim. */
+.alpha { display: inline-block; margin-right: 6px; padding: 1px 9px; border-radius: 6px; background: var(--accent); color: var(--on-accent); font-size: 14px; font-weight: 700; text-decoration: none; }
+.hero h1 .alpha { margin: 0; padding: 5px 12px; font-size: 17px; line-height: 1.2; vertical-align: middle; white-space: nowrap; }
+.share h1 .alpha { margin: 0; padding: 8px 18px; border-radius: 10px; font-size: 28px; line-height: 1.2; vertical-align: middle; white-space: nowrap; }
+.hero p { max-width: 48ch; }
+.bar .alpha { flex: none; }
+.symbols button { display: inline-flex; align-items: baseline; gap: 7px; min-height: 32px; padding: 3px 10px; border: 1px solid #44508a; border-radius: 6px; background: #1c2554; color: #fff; font: 16px/1.4 var(--mono); }
+.symbols button:hover { background: #2b3779; }
+.symbols span { color: var(--soft); font: 12px var(--font); }
+.checks li { grid-template-columns: 64px minmax(0, 1fr); }
+.checks code { background: #2b3363; color: #ffd98a; }
+.checks .hint code { margin-left: 4px; white-space: nowrap; }
+@media (max-width: 480px) {
+  .bar .long { display: none; }
+  .symbols button { min-height: 44px; }
+  .symbols span { display: none; }
+}

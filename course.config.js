@@ -16,9 +16,30 @@ const counting = ' <a href="https://www.goatcounter.com/" target="_blank" rel="n
 export default defineCourse({
   id: 'rattle-course', // progress is saved under this name, so changing it would lose everyone's progress
   name: 'Rattle for Rust developers',
-  description: (course) => `A free, interactive introduction to Rattle, Anthropic's Rust with proofs. ${course.lessons.length} short puzzles, checked in your browser.`,
+  title: 'Learn Rattle: a free course for Rust developers',
+  description: (course) => `Learn Rattle, Anthropic's programming language like Rust with proofs. A free, interactive course for Rust developers: ${course.lessons.length} short puzzles in your browser.`,
   // After changing these texts, the logo or the colours: npm run picture
   share: { url: 'https://moeenfam.github.io/learn-rattle/', text: 'Rust with proofs: a free, interactive course in your browser' },
+  // Each chapter is also a normal page, for search engines. Titles say what people search for.
+  pages: {
+    name: 'Learn Rattle', // shorter in the search results
+    search: {
+      promises: ['Integer overflow in Rattle: requires instead of panics', "In Rust, a sum that doesn't fit panics or wraps around. In Rattle, you prove that it can't happen. Learn requires, the first half of a contract, with puzzles."],
+      results: ['Contracts in Rattle: promise a result with ensures', 'Say what a function gives back with ensures, and let the proof find the bug. Contracts in Rattle, the language like Rust with proofs, with short puzzles.'],
+      callers: ['Rattle contracts for callers, and slices without bounds checks', 'What a caller knows about a Rattle function, how an if can prove a promise, and indexing without a bounds check. With the famous bug in binary search.'],
+      proofs: ['AnTT for beginners: your first proofs in Rattle', 'AnTT is the proof language that comes with Rattle. Learn why a fact is a type, how a tactic finds proofs, and how to write one by hand, if you know Rust.'],
+    },
+    intro: '<p>You need to know some Rust. If you don\'t yet, start with the free course <a href="https://moeenfam.github.io/rustractive/">Rustractive</a>.</p>',
+    footer: '<p>This course is an alpha version. It may not be 100% compatible with the real Rattle. <a href="https://github.com/moeenfam/learn-rattle/issues">Report a mistake</a>. Free under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="license">CC BY-NC-SA 4.0</a>. Not affiliated with Anthropic, the makers of <a href="https://github.com/anthropics/rattle">Rattle</a>.</p>',
+    css: 'h1 { color: var(--link); }',
+    facts: {
+      isAccessibleForFree: true,
+      license: 'https://creativecommons.org/licenses/by-nc-sa/4.0/',
+      about: { '@type': 'ComputerLanguage', name: 'Rattle', url: 'https://github.com/anthropics/rattle' },
+      coursePrerequisites: 'Basic knowledge of Rust',
+      provider: { '@type': 'Person', name: 'moeenfam', url: 'https://github.com/moeenfam' },
+    },
+  },
   logo,
   favicon,
   theme: {
@@ -59,7 +80,8 @@ export default defineCourse({
   },
   home: {
     heading: 'Rattle for Rust developers <span class="alpha">Alpha version</span>',
-    intro: (course) => `Rattle is Rust with proofs. In plain Rattle, code that could overflow or go out of bounds doesn't build. Learn the basics in ${course.lessons.length} short puzzles, checked in your browser by Rattle's own proof checker.`,
+    intro: (course) => `Rattle is Rust with proofs. In plain Rattle, code that could overflow or go out of bounds doesn't build. Learn the basics in ${course.lessons.length} short puzzles, checked in your browser by Rattle's own proof checker.</p>
+    <p><strong>You don't know Rust yet?</strong> Then we recommend the free course <a href="https://moeenfam.github.io/rustractive/" target="_blank" rel="noreferrer">Rustractive</a> first.`,
     underButtons: `<p class="where">${EARLY}</p>\n    `,
     sections: () => about,
     sourcesTitle: 'More about Rattle',

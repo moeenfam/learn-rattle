@@ -1,6 +1,6 @@
 # Rattle for Rust developers
 
-A free, interactive introduction to [Rattle](https://github.com/anthropics/rattle), a language like Rust in which you prove that your code can't go wrong. It has 4 chapters, 13 puzzles and 4 quizzes, and it expects you to know Rust.
+A free, interactive introduction to [Rattle](https://github.com/anthropics/rattle), a language like Rust in which you prove that your code can't go wrong. It has 4 chapters, 13 puzzles and 4 quizzes, and it expects you to know Rust. If you don't yet, start with [Rustractive](https://moeenfam.github.io/rustractive/).
 
 **[Start the course](https://moeenfam.github.io/learn-rattle/)**
 
@@ -45,7 +45,7 @@ The published course uses [GoatCounter](https://www.goatcounter.com/) to count t
 | `progress-restored` | A progress file is added. The chapters in it are not counted again |
 | `checker-unavailable` | The proof checker can't be downloaded when a lesson is opened |
 
-The numbers are only a rough guide. Learners who block the counter are missed, and chapters are counted again in another browser or after **Reset progress**.
+The pages for reading are not counted. The numbers are only a rough guide. Learners who block the counter are missed, and chapters are counted again in another browser or after **Reset progress**.
 
 Local copies and versions published elsewhere are not counted. To count your own version, change `counter` in `course.config.js`. Without it, nothing is counted.
 
@@ -88,6 +88,8 @@ The code goes in `puzzles/<chapter>/<lesson>/`, where both names are the slugs:
 | `starter` | What the learner starts with, as `.rt` for Rattle or `.antt` for proofs. It must not pass |
 | `solution` | One correct answer, with the same ending |
 | `checks.txt` | Optional extra claims to prove, one `label => claim` per line, or `label => claim => proof` for AnTT. `add.requires 1 2` means the contract of `add` for those values. `newest returns readings[length readings.now - 1]` means that `newest` always gives that item |
+
+A new chapter also needs a title and a description for search engines, under `pages` in `course.config.js`.
 
 A `## Recap` section holds the chapter's key points, shown above its quiz. A `## Quiz` section uses `? question`, `( ) wrong`, `(x) right` and `= explanation`.
 

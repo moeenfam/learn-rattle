@@ -1,7 +1,6 @@
 // Gets the proof checker once, and gives each check a fresh one in its own worker.
 import { prepare, requirements, results } from './grade.js';
 
-const WORKER = '$WORKER'; // build.js puts the code of worker.js here
 const PATIENCE = 60_000;
 let loading = null;
 let progress = 0;
@@ -35,16 +34,17 @@ export function loadChecker() {
   return loading;
 }
 
-function run({ module, library }, text) {
-  const url = URL.createObjectURL(new Blob([WORKER], { type: 'text/javascript' }));
-  const worker = new Worker(url);
+async function run({ module, library }, text) {
+  // Vite puts the worker's code into the page. Only a browser gets here, so the tests can still load this file in Node.
+  const { default: Proof } = await import('./worker.js?worker&inline');
+  const worker = new Proof();
   let timer;
   return new Promise((resolve, reject) => {
     timer = setTimeout(() => reject(new Error('This took too long to check. Try a simpler version.')), PATIENCE);
     worker.onmessage = ({ data }) => resolve(data);
     worker.onerror = (e) => { e.preventDefault(); reject(new Error(`The proof checker could not start. ${e.message ?? ''}`)); };
     worker.postMessage({ module, library, text });
-  }).finally(() => { clearTimeout(timer); worker.terminate(); URL.revokeObjectURL(url); });
+  }).finally(() => { clearTimeout(timer); worker.terminate(); });
 }
 
 export async function checkLesson(lesson, code, tell) {

@@ -3,24 +3,19 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { test } from 'node:test';
-import { fileURLToPath } from 'node:url';
 import { gunzipSync } from 'node:zlib';
-import { readCourseFiles } from '../scripts/course.js';
-import { HOST, imageUrl, isCounted } from '../src/counter.js';
+import { createViews } from 'active-course-maker/internal';
 import { prepare, requirements, results } from '../src/grade.js';
-import { parseCourse } from '../src/parse.js';
 import { report } from '../src/proofs.js';
-import { lessonView, quizView } from '../src/views.js';
+import { course, root, settings } from './support/course.js';
 
-const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
-const { files, sources, puzzles } = readCourseFiles(root);
-const course = parseCourse(files, sources, puzzles);
-const unpack = (name) => gunzipSync(readFileSync(path.join(root, 'checker', name)));
+const { lessonView, quizView } = createViews(settings);
+const unpack = (name) => gunzipSync(readFileSync(path.join(root, 'public/checker', name)));
 const antt = await WebAssembly.compile(unpack('antt.wasm.gz'));
 const library = JSON.parse(unpack('library.json.gz'));
 const shipped = new Map([...Object.entries(library.text).map(([k, v]) => [k, Buffer.from(v)]), ...Object.entries(library.binary).map(([k, v]) => [k, Buffer.from(v, 'base64')])]);
 
-function check(code, { language = 'rattle', checks = [], require = [], starter = '' } = {}) {
+function check(code, { language = 'rt', checks = [], require = [], starter = '' } = {}) {
   const prepared = prepare({ code, language, checks });
   const answer = results(report(antt, shipped, prepared.text), prepared);
   const rules = requirements({ require, language, starter }, code);
@@ -209,17 +204,6 @@ test('the lessons leave no stray Markdown on the page', () => {
   for (const { title } of [...course.lessons, ...course.chapters]) assert.doesNotMatch(title, /[`*]/, title);
   for (const chapter of course.chapters) assert.doesNotMatch(quizView({ course, store, chapter }).body, /\*\*/, chapter.slug);
 });
-test('visits and events are counted only on the published page', () => {
-  assert.equal(isCounted('localhost', 'x'), false);
-  assert.equal(isCounted(HOST, 'x'), true);
-  assert.equal(isCounted(HOST, ''), false);
-  assert.equal(imageUrl(undefined, 1, 'x'), 'https://x.goatcounter.com/count?p=%2Flearn-rattle&rnd=1');
-  assert.equal(imageUrl('chapter-finished/results', 2, 'x'), 'https://x.goatcounter.com/count?p=chapter-finished%2Fresults&e=true&rnd=2');
-});
 test('the shipped checker has no paths of the computer that built it', () => {
   for (const [name, bytes] of [['antt.wasm', unpack('antt.wasm.gz')], ...shipped]) assert.doesNotMatch(bytes.toString('latin1'), /\/Users\/|\/home\/[a-z]|\/private\/|scratchpad/, name);
-});
-test('the built page is up to date', async () => {
-  const { buildPage } = await import('../build.js');
-  assert.equal(readFileSync(path.join(root, 'index.html'), 'utf8'), buildPage());
 });

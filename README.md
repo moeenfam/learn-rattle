@@ -10,13 +10,16 @@ Everything runs in the browser. There is no server and no account, and your code
 
 ## Run it
 
-You need [Node.js](https://nodejs.org) 22.8 or newer. There is nothing to install.
+You need [Node.js](https://nodejs.org) 22.12 or newer.
 
 ```bash
+npm install
 npm start
 ```
 
-Then open http://localhost:4180. The page has to come from a web server, because it loads the proof checker from the `checker` folder.
+Then open the address it shows. The page reloads after every change.
+
+The page itself, with its editor, quizzes and saved progress, comes from the library [Active Course Maker](https://github.com/moeenfam/active-course-maker). This repository holds only what is special about this course.
 
 ## How a puzzle is checked
 
@@ -44,7 +47,7 @@ The published course uses [GoatCounter](https://www.goatcounter.com/) to count t
 
 The numbers are only a rough guide. Learners who block the counter are missed, and chapters are counted again in another browser or after **Reset progress**.
 
-Local copies and versions published elsewhere are not counted. To count your own version, change both `COUNTER` and `HOST` in `src/counter.js`, then rebuild. An empty `COUNTER` switches counting off.
+Local copies and versions published elsewhere are not counted. To count your own version, change `counter` in `course.config.js`. Without it, nothing is counted.
 
 ## Change the course
 
@@ -52,15 +55,15 @@ Local copies and versions published elsewhere are not counted. To count your own
 | --- | --- |
 | `course/` | The text of the lessons, one Markdown file per chapter, in order. `sources.json` has the links |
 | `puzzles/` | The code of the puzzles: `puzzles/<chapter>/<lesson>/` |
-| `src/` | The page itself |
-| `checker/` | The proof checker |
+| `course.config.js`, `style.css` | The name, colours, texts and other settings |
+| `src/` | The code of this course: the checks, the highlighting, the logo and the symbol buttons |
+| `public/` | Files that are published as they are: the proof checker |
+| `checker/` | How that proof checker is built |
 | `test/` | The tests |
 
-Edit the files in these folders, never `index.html` or `favicon.svg`, then rebuild those two:
+`npm run build` makes the finished course in `dist/`, and `npm run preview` shows it. Never edit `dist/`.
 
-```bash
-npm run build
-```
+`npm run picture` draws `public/share.png`, the picture that social media show with a link to the course. Run it after changing the logo, the colours or the texts in `share`.
 
 A chapter starts with `# Title` and a summary. Each lesson is `## slug | Title`, followed by the text and these sections:
 
@@ -92,7 +95,7 @@ Don't rename or remove a lesson after it's published: progress is saved under it
 
 ## Test it
 
-The tests need Node.js 22.8 or newer and Chrome, and no npm packages.
+The tests need Chrome.
 
 ```bash
 npm test
@@ -100,14 +103,16 @@ npm test
 
 | Command | What it checks |
 | --- | --- |
-| `npm run test:course` | Every solution passes the real proof checker and every starter fails, wrong answers are refused, and `index.html` is up to date. Fails below 95% line coverage of the code that runs without a browser |
+| `npm run test:course` | Every solution passes the real proof checker and every starter fails, and wrong answers are refused. Fails below 95% line coverage of the code that runs without a browser |
 | `npm run test:browser` | The page works in Chrome, from the first click to the finished course, and contacts nothing unexpected |
 
 GitHub Actions runs both on every push to `main` and every pull request.
 
 ## Publish it
 
-Serve `index.html`, `favicon.svg` and the `checker` folder. On GitHub Pages, choose **Deploy from a branch**, `main` and `/ (root)`.
+GitHub Actions publishes the course after every push to `main`, once all tests have passed.
+
+To publish it somewhere else, run `npm run build` and serve the `dist` folder. It has to come from a web server, because the page loads the proof checker from it.
 
 ## The proof checker
 
@@ -125,7 +130,7 @@ The course is shared under [CC BY-NC-SA 4.0](https://creativecommons.org/license
 
 This is a summary. The full terms are in [LICENSE](LICENSE).
 
-The `checker` folder is different: AnTT and its library are by Anthropic, under the [Apache License 2.0](checker/LICENSE), and [checker/NOTICE](checker/NOTICE) lists the work of others in it.
+The `public/checker` folder is different: AnTT and its library are by Anthropic, under the [Apache License 2.0](public/checker/LICENSE), and [public/checker/NOTICE](public/checker/NOTICE) lists the work of others in it.
 
 ## Credits
 

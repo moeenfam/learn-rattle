@@ -5,12 +5,19 @@
   "private": true,
   "type": "module",
   "license": "CC-BY-NC-SA-4.0",
-  "engines": { "node": ">=22.8" },
+  "engines": {
+    "node": ">=22.12"
+  },
   "scripts": {
-    "build": "node build.js",
-    "start": "node build.js && node scripts/serve.js",
+    "start": "active-course-maker dev",
+    "build": "active-course-maker build",
+    "preview": "active-course-maker preview",
+    "picture": "active-course-maker picture",
     "test": "npm run test:course && npm run test:browser",
-    "test:course": "node --test --experimental-test-coverage --test-coverage-include=src/*.js --test-coverage-lines=95 --test-coverage-functions=95 --test-coverage-branches=85 test/checker.test.js test/course.test.js",
+    "test:course": "node --test --experimental-test-coverage --test-coverage-include=src/*.js --test-coverage-exclude=src/checker.js --test-coverage-exclude=src/symbols.js --test-coverage-lines=95 --test-coverage-functions=95 --test-coverage-branches=85 test/checker.test.js test/course.test.js",
     "test:browser": "node --test test/page.test.js"
+  },
+  "dependencies": {
+    "active-course-maker": "github:moeenfam/active-course-maker"
   }
 }
